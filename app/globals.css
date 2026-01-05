@@ -52,3 +52,19 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
 }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+/* Pauses the HUD scan when a user wants to look at a partner */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

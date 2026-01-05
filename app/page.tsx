@@ -5,11 +5,15 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { 
   FiPlay, FiLayers, FiShield, FiTarget, FiActivity, 
-  FiChevronRight, FiCheckCircle, FiGlobe, FiCommand 
+  FiChevronRight, FiCheckCircle, FiGlobe, FiCommand, 
+  FiArrowRight,
+  FiEye,
+   FiCpu, FiZap 
 } from 'react-icons/fi';
 import { 
   RiVipCrownFill, RiTeamFill, RiRocket2Fill, 
-  RiShieldFlashLine, RiCustomerService2Fill 
+  RiShieldFlashLine, RiCustomerService2Fill, 
+  RiDoubleQuotesL
 } from 'react-icons/ri';
 
 // --- TYPES ---
@@ -34,11 +38,13 @@ const stats: Stat[] = [
 ];
 
 const partners = [
-  { name: "bitpunter", logo: "/images/partners/bitpunter.svg" },
-  { name: "coupa", logo: "/images/partners/coupa.svg" },
-  { name: "SF Casino", logo: "/images/partners/sf-casino.png" },
-  { name: "Wpp Energy", logo: "/images/partners/wpp.png" },
-  { name: "nairabet", logo: "/images/partners/nairabet.png" },
+  { name: "alea", image: "/partners/alea.webp" },
+  { name: "geocomply", image: "/partners/geocomply.png" },
+  { name: "AWS", image: "/partners/aws.png" },
+  { name: "chargebacks911", image: "/partners/chargebacks911.svg" },
+  { name: "customerio", image: "/partners/customerio.svg" },
+  { name: "Finix", image: "/partners/Finix.png" },
+  { name: "hacksaw", image: "/partners/hacksaw.png" },
 ];
 
 // --- COMPONENTS ---
@@ -50,8 +56,14 @@ export default function CommandLanding() {
       {/* 1. TOP NAV - COMMAND STYLE */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 bg-white/70 backdrop-blur-2xl border border-primary/10 rounded-2xl px-8 h-20 flex items-center justify-between shadow-2xl shadow-primary/5">
         <div className="flex items-center gap-3">
-          <FiCommand className="text-primary text-2xl animate-spin-slow" />
-          <span className="font-black text-xl tracking-tighter uppercase">Gamma<span className="text-primary">Sweep</span></span>
+          <Image
+              src="/logo.svg"
+              alt={`logo`}
+              width={200}
+              height={100}
+              className="object-contain"
+              sizes="(max-width: 768px) 128px, 160px"
+            />
         </div>
         <div className="hidden lg:flex gap-10 text-[10px] font-black uppercase tracking-[0.2em] opacity-60">
           {['About', 'Services', 'Features', 'Blog', 'Contact'].map(link => (
@@ -64,38 +76,142 @@ export default function CommandLanding() {
       </nav>
 
       {/* 2. HUD HERO SECTION */}
-      <section className="pt-48 pb-24 px-6 relative overflow-hidden">
-        {/* Background Tech Grid */}
-        <div className="absolute inset-0 bg-[radial-gradient(#485BFF_1px,transparent_1px)] [background-size:40px_40px] opacity-[0.03] pointer-events-none" />
+     <section className="relative pt-48 pb-32 px-6 overflow-hidden bg-bg-color">
+      
+      {/* 1. KINETIC BACKGROUND INFRASTRUCTURE */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* Animated Tech Ring */}
+        <motion.div as="div"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-primary/5 rounded-full"
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-accent rounded-full shadow-[0_0_15px_#15F5BA]" />
+        </motion.div>
         
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="text-primary font-black text-xs uppercase tracking-[0.5em] mb-6 block">B2B Turnkey Infrastructure</span>
-            <h1 className="text-5xl md:text-8xl font-black mb-10 leading-[0.95] tracking-tighter">
-              SURPASS <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">EXTRAORDINARY</span> <br />
-              CASINO EXPERIENCES.
+        {/* Technical Grid Overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#485BFF_1px,transparent_1px),linear-gradient(to_bottom,#485BFF_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.02]" />
+        
+        {/* Radiant Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,transparent_0%,#F0F3FF_70%)] z-10" />
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-20">
+        <div className="text-center">
+          
+          {/* 2. SYSTEM STATUS TAGS (FLOATING) */}
+          <div className="flex justify-center gap-4 mb-10">
+            <motion.div as="div"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="px-4 py-1.5 rounded-full border border-primary/10 bg-white shadow-sm flex items-center gap-2"
+            >
+              <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">B2B Turnkey Infrastructure</span>
+            </motion.div>
+            <motion.div as="div"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="px-4 py-1.5 rounded-full border border-primary/10 bg-white shadow-sm flex items-center gap-2"
+            >
+              <FiShield className="text-accent text-[10px]" />
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-dark/40">v4.0 Alpha System</span>
+            </motion.div>
+          </div>
+
+          {/* 3. THE MAIN COMMAND HEADLINE */}
+          <motion.div as="div"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="relative inline-block"
+          >
+            {/* The Scanner Line Animation */}
+           <motion.div as="div"
+              animate={{ top: ["0%", "100%", "0%"] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              className="absolute left-0 right-0 h-[2px] bg-accent/30 z-30 blur-sm pointer-events-none"
+            />
+
+            <h1 className="text-6xl md:text-[100px] font-black leading-[0.85] tracking-tighter mb-12">
+              SURPASS <br />
+              <span className="relative">
+                EXTRAORDINARY
+                <svg className="absolute -bottom-4 left-0 w-full h-4 text-accent/20" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <path d="M0 5 Q 25 0, 50 5 T 100 5" fill="none" stroke="currentColor" strokeWidth="2" />
+                </svg>
+              </span> <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-gradient">
+                NO-MONEY CASINO
+              </span>
             </h1>
-            <p className="max-w-2xl mx-auto text-lg font-medium opacity-60 mb-12">
-              Revolutionise no-money casino experiences and unlock next level performance with our unmatched and advanced features.
-            </p>
-            <div className="flex flex-wrap justify-center gap-6">
-              <button className="bg-dark text-white px-12 py-5 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl hover:bg-primary transition-all">
-                Book Demo
-              </button>
-              <div className="flex items-center gap-3 p-1 pr-6 bg-white border border-primary/10 rounded-2xl">
-                <div className="bg-accent/20 p-4 rounded-xl text-accent"><FiPlay fill="currentColor" /></div>
-                <span className="text-xs font-black uppercase tracking-widest">Watch Intelligence</span>
-              </div>
+          </motion.div>
+
+          {/* 4. DATA-MODULE DESCRIPTION */}
+          <motion.div as="div"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-16"
+          >
+            <div className="md:col-span-3 hidden md:flex flex-col items-end gap-2 text-right opacity-30">
+              <FiCpu size={24} />
+              <p className="text-[8px] font-black uppercase tracking-widest leading-tight">Neural <br /> Distribution</p>
+            </div>
+            
+            <div className="md:col-span-6">
+              <p className="text-lg font-bold opacity-60 leading-relaxed">
+                Revolutionise no-money casino experiences and unlock next level performance 
+                with our unmatched and <span className="text-dark underline decoration-accent decoration-4">advanced features</span>.
+              </p>
+            </div>
+
+            <div className="md:col-span-3 hidden md:flex flex-col items-start gap-2 text-left opacity-30">
+              <FiZap size={24} className="text-accent" />
+              <p className="text-[8px] font-black uppercase tracking-widest leading-tight">Instant <br /> Deployment</p>
             </div>
           </motion.div>
+
+          {/* 5. CALL TO ACTION MODULES */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <button className="relative group overflow-hidden bg-dark text-white px-14 py-6 rounded-[24px] font-black uppercase text-xs tracking-[0.3em] shadow-2xl transition-all hover:scale-105 active:scale-95">
+              <span className="relative z-10">Book Protocol Demo</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </button>
+
+            <button className="flex items-center gap-4 group p-2 pr-8 bg-white/50 backdrop-blur-md border border-primary/10 rounded-full hover:bg-white transition-all">
+              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20 group-hover:rotate-[360deg] transition-transform duration-700">
+                <FiPlay fill="currentColor" size={14} />
+              </div>
+              <div className="text-left">
+                <p className="text-[9px] font-black opacity-40 uppercase tracking-widest">System Preview</p>
+                <p className="text-[11px] font-black uppercase tracking-widest">Watch Intelligence</p>
+              </div>
+            </button>
+          </div>
+
+          {/* 6. BOTTOM HUD DETAIL */}
+          <div className="mt-24 flex justify-center gap-16 opacity-20">
+            <div className="flex items-center gap-3">
+              <FiActivity className="text-primary" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Status: Ready</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <FiCpu className="text-primary" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Core: Gamma-v4</span>
+            </div>
+          </div>
+
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* 3. CORE ANALYTICS (STATS) */}
       <section className="py-12 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-4">
           {stats.map((stat, i) => (
-            <motion.div 
+            <motion.div as="div"
               key={stat.label}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -111,48 +227,136 @@ export default function CommandLanding() {
       </section>
 
       {/* 4. ABOUT & VISIONARY LEADER */}
-      <section className="py-32 px-6">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
-          <div className="relative">
-            <div className="absolute -top-10 -left-10 text-[160px] font-black text-primary/5 select-none uppercase">Gamma</div>
-            <h2 className="text-primary font-black text-xs uppercase tracking-[0.5em] mb-6">About Us</h2>
-            <h3 className="text-4xl md:text-5xl font-black uppercase mb-8 leading-tight">
-              We are #1 Sweepstakes <br /> Software Provider
-            </h3>
-            <p className="text-lg font-medium opacity-60 leading-relaxed mb-12">
-              Transforming no-money social casino experiences. Trevor believes in fostering a culture of innovation and excellence, leading our mission to empower customers with world-class solutions.
-            </p>
-            <div className="grid grid-cols-2 gap-8">
-              <div className="p-8 bg-primary rounded-[40px] text-white">
-                <FiTarget className="text-3xl mb-6 text-accent" />
-                <h4 className="font-black uppercase text-xs tracking-widest mb-4">Our Mission</h4>
-                <p className="text-xs font-bold leading-relaxed opacity-80">Empowering businesses with versatile, scalable, and high-performing no-money software.</p>
-              </div>
-              <div className="p-8 bg-dark rounded-[40px] text-white">
-                <FiGlobe className="text-3xl mb-6 text-primary" />
-                <h4 className="font-black uppercase text-xs tracking-widest mb-4">Our Vision</h4>
-                <p className="text-xs font-bold leading-relaxed opacity-80">Revolutionising casinos through technological advancements and global player appeal.</p>
-              </div>
+       <section className="py-32 bg-bg-color overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        {/* Tier 1: The High-Level Identity */}
+        <div className="relative mb-24">
+          <motion.div as="div"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="flex flex-col md:flex-row md:items-end gap-8"
+          >
+            <div className="relative">
+              <span className="text-primary font-black text-6xl opacity-10 absolute -top-12 -left-4 select-none">01</span>
+              <h2 className="text-primary font-black text-xs uppercase tracking-[0.6em] mb-4">Infrastructure Intelligence</h2>
+              <h3 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
+                WE ARE #1 <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">SWEEPSTAKES</span> <br />
+                PROVIDER.
+              </h3>
             </div>
-          </div>
-          <div className="relative group">
-            <div className="relative rounded-[60px] overflow-hidden border-8 border-white shadow-3xl aspect-[4/5] bg-dust">
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
-              <div className="absolute bottom-12 left-12 text-white">
-                <p className="text-[10px] font-black uppercase tracking-[0.4em] text-accent mb-2">Visionary Leader</p>
-                <h4 className="text-4xl font-black uppercase">Trevor</h4>
-              </div>
+            <div className="md:max-w-xs pb-2">
+              <p className="text-sm font-bold opacity-50 border-l-2 border-accent pl-6 leading-relaxed">
+                Transforming no-money social casino experiences through certified engineering and visionary leadership.
+              </p>
             </div>
-            {/* HUD Floating Tag */}
-            <div className="absolute top-12 -right-6 bg-white p-6 rounded-2xl shadow-2xl border border-primary/5 max-w-[180px]">
-              <div className="flex items-center gap-2 mb-2 text-primary font-black text-xs">
-                <FiCheckCircle /> VERIFIED
-              </div>
-              <p className="text-[10px] font-bold opacity-50">SHAPING THE FUTURE TOGETHER</p>
-            </div>
-          </div>
+          </motion.div>
         </div>
-      </section>
+
+        {/* Tier 2: The Core Protocols (Mission & Vision) */}
+        <div className="grid md:grid-cols-2 gap-6 mb-24">
+          {/* Mission Card */}
+          <motion.div as="div"
+            whileHover={{ y: -5 }}
+            className="bg-white p-10 rounded-[40px] border border-primary/5 shadow-xl shadow-primary/5 relative group"
+          >
+            <div className="absolute top-8 right-10 text-primary/10 group-hover:text-primary/20 transition-colors">
+              <FiTarget size={80} />
+            </div>
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-10 h-[1px] bg-primary" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-primary">[ PROTOCOL_MISSION ]</span>
+            </div>
+            <h4 className="text-2xl font-black uppercase mb-6">Our Mission</h4>
+            <p className="text-sm font-medium opacity-60 leading-loose">
+              Dedicated to empowering small and large businesses by offering highly versatile, scalable, and next-generation no-money sweepstakes software solutions that deliver world-class casino gaming experiences without financial barriers.
+            </p>
+          </motion.div>
+
+          {/* Vision Card */}
+          <motion.div as="div"
+            whileHover={{ y: -5 }}
+            className="bg-dark p-10 rounded-[40px] text-white relative overflow-hidden group"
+          >
+            <div className="absolute -bottom-10 -right-10 text-white/5 group-hover:scale-110 transition-transform duration-700">
+              <FiEye size={200} />
+            </div>
+            <div className="flex items-center gap-3 mb-8 text-accent">
+              <span className="w-10 h-[1px] bg-accent" />
+              <span className="text-[10px] font-black uppercase tracking-widest">[ PROTOCOL_VISION ]</span>
+            </div>
+            <h4 className="text-2xl font-black uppercase mb-6">Our Vision</h4>
+            <p className="text-sm font-medium opacity-60 leading-loose">
+              To revolutionise no-money casinos and transform the gaming sector by driving innovation, adapting technological advancements, and encouraging creativity to develop extraordinary solutions that appeal to players around the globe.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Tier 3: The Visionary Dossier (Leader Section) */}
+        <div className="relative">
+          <div className="bg-white rounded-[60px] border border-primary/5 p-8 md:p-16 flex flex-col lg:flex-row gap-16 items-center">
+            
+            {/* Leader Image with Technical Frame */}
+            <div className="relative w-full lg:w-1/3 aspect-[4/5] md:aspect-square lg:aspect-[3/4] rounded-[40px] overflow-hidden group">
+              <Image 
+                src="https://www.gammasweep.com/wp-content/uploads/2024/10/Layer-0-1-1.png" // Ensure path is correct
+                alt="Trevor - Visionary Leader"
+                fill
+                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-60" />
+              <div className="absolute top-6 left-6 p-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20">
+                <FiShield className="text-white" />
+              </div>
+            </div>
+
+            {/* Leader Content */}
+            <div className="lg:w-2/3">
+              <RiDoubleQuotesL className="text-6xl text-accent mb-6" />
+              <h4 className="text-primary font-black text-xs uppercase tracking-[0.5em] mb-4">Meet Our Visionary Leader</h4>
+              <h3 className="text-4xl md:text-5xl font-black uppercase mb-8">Trevor</h3>
+              <p className="text-xl font-bold opacity-70 italic mb-10 leading-relaxed">
+                "Trevor believes in fostering a culture of innovation and excellence, leading our mission to empower customers by delivering world-class social casino solutions."
+              </p>
+              
+              {/* Leader's Technical Stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 py-8 border-t border-primary/5">
+                <div>
+                  <p className="text-3xl font-black text-primary">13+</p>
+                  <p className="text-[10px] font-black opacity-40 uppercase tracking-widest">Years Experience</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-black text-primary">600+</p>
+                  <p className="text-[10px] font-black opacity-40 uppercase tracking-widest">Professionals</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-black text-primary">20+</p>
+                  <p className="text-[10px] font-black opacity-40 uppercase tracking-widest">Deployments</p>
+                </div>
+                <div className="flex flex-col justify-center">
+                  <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-accent hover:text-primary transition-colors">
+                    Join Mission <FiArrowRight />
+                  </button>
+                </div>
+              </div>
+
+              {/* Verified Badge */}
+              <div className="mt-8 inline-flex items-center gap-4 px-6 py-3 bg-accent/10 rounded-full border border-accent/20">
+                <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-secondary">
+                  Shape the future of sweepstakes casinos with us
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Background Decorative Element */}
+          <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
+        </div>
+
+      </div>
+    </section>
 
       {/* 5. DENSE FEATURES - THE HUB */}
       <section className="py-32 bg-dark text-white rounded-[80px] mx-4 md:mx-10 overflow-hidden">
@@ -174,17 +378,43 @@ export default function CommandLanding() {
       </section>
 
       {/* 6. PARTNERS MARQUEE */}
-      <div className="py-24 overflow-hidden border-b border-primary/5">
-        <p className="text-center text-[10px] font-black uppercase tracking-[0.5em] opacity-30 mb-16">Certified Excellence & Partners</p>
-        <div className="flex animate-marquee whitespace-nowrap gap-24">
-          {[...partners, ...partners].map((p, i) => (
-            <div key={i} className="flex items-center gap-12 grayscale opacity-40 hover:grayscale-0 transition-all">
-              <span className="text-2xl font-black tracking-tighter uppercase">{p.name}</span>
-              <div className="h-1 w-12 bg-primary/20 rounded-full" />
-            </div>
-          ))}
+      {/* 6. PARTNERS & CERTIFIED EXCELLENCE MARQUEE */}
+<div className="py-24 overflow-hidden border-b border-primary/5 bg-white/30 backdrop-blur-sm">
+  <motion.p 
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 0.3 }}
+    className="text-center text-[10px] font-black uppercase tracking-[0.5em] mb-16"
+  >
+    Certified Excellence & Strategic Partners
+  </motion.p>
+  
+  <div className="flex animate-marquee whitespace-nowrap gap-24 items-center">
+    {/* We duplicate the array to create a seamless loop */}
+    {[...partners, ...partners].map((p, i) => (
+      <div 
+        key={`${p.name}-${i}`} 
+        className="flex items-center gap-12 group"
+      >
+        {/* The Image Container */}
+        <div className="relative h-10 w-32 md:h-12 md:w-40 transition-all duration-500 filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
+          <Image
+            src={p.image}
+            alt={`${p.name} Brand Partner`}
+            fill
+            className="object-contain"
+            sizes="(max-width: 768px) 128px, 160px"
+          />
+        </div>
+
+        {/* HUD Technical Separator Pill */}
+        <div className="flex items-center gap-2">
+          <div className="h-1 w-8 bg-primary/10 rounded-full group-hover:bg-accent/40 transition-colors" />
+          <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-accent group-hover:animate-pulse" />
         </div>
       </div>
+    ))}
+  </div>
+</div>
 
       {/* 7. FAQ & SERVICE AREA */}
       <section className="py-32 px-6">
@@ -216,7 +446,17 @@ export default function CommandLanding() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row justify-between items-start gap-20 mb-32">
             <div className="lg:w-1/3">
-              <div className="text-3xl font-black tracking-tighter uppercase mb-8">GAMMA<span className="text-primary">SWEEP</span></div>
+              <div className="text-3xl font-black tracking-tighter uppercase mb-8">
+                
+                <Image
+              src="/logo.svg"
+              alt={`logo`}
+              width={200}
+              height={100}
+              className="object-contain"
+              sizes="(max-width: 768px) 128px, 160px"
+            />
+              </div>
               <p className="text-sm font-medium opacity-50 leading-relaxed mb-8">
                 Sweepstakes Casino Success Is Just 2 Steps Away. Share your vision — we'll handle the rest, from launch to post-launch growth support.
               </p>
